@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PTD Solutions | AI/ML, RPA, Robotics &amp; Edge Computing</title>
+  <meta name="description" content="PTD Solutions delivers enterprise AI/ML systems, Robotic Process Automation (RPA), autonomous robotics, edge computing infrastructure, and custom mobile application development." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Tailwind Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#060F1D',
+              900: '#0B192C',
+              800: '#112240',
+              700: '#1D3557',
+              600: '#2A4A77',
+            },
+            gold: {
+              400: '#E2B842',
+              500: '#C59B27',
+              600: '#A67F1A',
+            }
+          },
+          boxShadow: {
+            'subtle': '0 4px 20px -2px rgba(11, 25, 44, 0.06)',
+            'card': '0 10px 30px -5px rgba(11, 25, 44, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Subtle architectural grid background for hero and dark sections */
+    .bg-arch-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+    }
+    .bg-arch-grid-light {
+      background-size: 36px 36px;
+      background-image: 
+        linear-gradient(to right, rgba(11, 25, 44, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(11, 25, 44, 0.03) 1px, transparent 1px);
+    }
+    /* Active nav indicator */
+    .nav-link.active {
+      color: #C59B27;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-gold-500 selection:text-white">
+
+  <!-- ===================================================================== -->
+  <!-- NAVIGATION BAR (Sticky Top Bar with All Menu Items & Mobile Drawer)   -->
+  <!-- ===================================================================== -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800/80 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-24">
+        
+        <!-- PTD SOLUTIONS ATTACHED LOGO (Header) -->
+        <a href="#home" class="flex items-center group focus:outline-none shrink-0" aria-label="PTD Solutions Home">
+          <img
+            src="logo.jpg"
+            alt="PTD Solutions — Orchestrating Intelligence"
+            class="h-14 sm:h-16 w-auto object-contain"
+          />
+        </a>
+
+        <!-- DESKTOP MENU ITEMS (All 8 Standard Corporate Items + CTA) -->
+        <nav class="hidden xl:flex items-center space-x-6 text-sm font-medium text-slate-300" aria-label="Primary Navigation">
+          <a href="#home" class="nav-link hover:text-white transition-colors py-2">Home</a>
+          <a href="#services" class="nav-link hover:text-white transition-colors py-2">Services</a>
+          <a href="#solutions" class="nav-link hover:text-white transition-colors py-2">Solutions</a>
+          <a href="#about" class="nav-link hover:text-white transition-colors py-2">About Us</a>
+          <a href="#process" class="nav-link hover:text-white transition-colors py-2">Process</a>
+          <a href="#projects" class="nav-link hover:text-white transition-colors py-2">Case Studies</a>
+          <a href="#insights" class="nav-link hover:text-white transition-colors py-2">Insights</a>
+          <a href="#contact" class="nav-link hover:text-white transition-colors py-2">Contact</a>
+        </nav>
+
+        <!-- DESKTOP CTA & MOBILE HAMBURGER BUTTON -->
+        <div class="flex items-center gap-3">
+          <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm transition-all shadow-sm">
+            <span>Get a Consultation</span>
+            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+          </a>
+
+          <!-- Mobile / Tablet Menu Button -->
+          <button id="mobile-menu-btn" type="button" class="xl:hidden inline-flex items-center justify-center p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-navy-800 focus:outline-none border border-slate-700/70" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation menu">
+            <i id="menu-icon-open" data-lucide="menu" class="w-5 h-5"></i>
+            <i id="menu-icon-close" data-lucide="x" class="w-5 h-5 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE / TABLET DRAWER NAVIGATION -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-navy-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-1 shadow-2xl">
+      <a href="#home" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-gold-400">Home</a>
+      <a href="#services" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-gold-400">Services</a>
+      <a href="#solutions" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-gold-400">Solutions &amp; Industries</a>
+      <a href="#about" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-gold-400">About Us</a>
+      <a href="#process" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-gold-400">Process &amp; Methodology</a>
+      <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-gold-400">Case Studies</a>
+      <a href="#insights" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-gold-400">Insights &amp; Resources</a>
+      <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-lg text-base font-medium text-slate-200 hover:bg-navy-800 hover:text-gold-400">Contact</a>
+      <div class="pt-3 px-3">
+        <a href="#contact" class="mobile-nav-link flex items-center justify-center gap-2 w-full px-4 py-3 rounded-lg bg-gold-500 text-navy-950 font-semibold text-sm">
+          <span>Get a Consultation</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================================================================== -->
+    <!-- 1. HERO SECTION (#home)                                               -->
+    <!-- ===================================================================== -->
+    <section id="home" class="relative pt-[6.25rem] pb-20 lg:pt-[6.25rem] lg:pb-28 bg-navy-900 bg-arch-grid overflow-hidden">
+      <!-- Subtle top radial accent -->
+      <div class="absolute top-0 right-0 -mr-32 -mt-32 w-[520px] h-[520px] rounded-full bg-navy-700/25 blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 left-0 -ml-24 -mb-24 w-[400px] h-[400px] rounded-full bg-gold-500/10 blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <!-- Centered Brand Tagline Banner -->
+        <div class="text-center mb-5 lg:mb-6">
+          <p class="text-xl sm:text-2xl font-semibold tracking-wide text-gold-400">
+            Orchestrating Intelligence
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Left Executive Positioning Copy -->
+          <div class="lg:col-span-7 space-y-7">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-navy-800/90 border border-slate-700/80 text-xs font-mono text-gold-400 tracking-wide">
+              <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+              <span>ENTERPRISE ENGINEERING &amp; APPLIED AUTOMATION</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.35rem] font-bold text-white tracking-tight leading-[1.15]">
+              Enterprise AI/ML, Workflow Automation, RPA, Robotics &amp; Edge Intelligence
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
+              PTD Solutions partners with operations and technology leaders to design, integrate, and scale production-grade <strong class="text-white font-medium">AI &amp; Machine Learning</strong>, <strong class="text-white font-medium">Robotic Process Automation (RPA)</strong>, <strong class="text-white font-medium">Autonomous Robotics</strong>, and <strong class="text-white font-medium">Edge Computing</strong>—complete with custom enterprise mobile development for field and executive mobility.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+              <a href="#contact" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold text-sm sm:text-base transition-all shadow-lg shadow-navy-950/50">
+                <span>Schedule a Discovery Call</span>
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+              </a>
+              <a href="#services" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-lg bg-navy-800 hover:bg-navy-700 text-white border border-slate-700 font-medium text-sm sm:text-base transition-all">
+                <span>Explore Capabilities</span>
+                <i data-lucide="arrow-down-right" class="w-4 h-4 text-gold-400"></i>
+              </a>
+            </div>
+
+            <!-- Core Pillars Strip -->
+            <div class="pt-6 border-t border-slate-800/90 grid grid-cols-2 sm:grid-cols-4 gap-4">
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-400">01 / Intelligence</p>
+                <p class="text-sm font-semibold text-white mt-0.5">Applied AI &amp; ML</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-400">02 / Workflows</p>
+                <p class="text-sm font-semibold text-white mt-0.5">Enterprise RPA</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-400">03 / Physical Systems</p>
+                <p class="text-sm font-semibold text-white mt-0.5">Autonomous Robotics</p>
+              </div>
+              <div>
+                <p class="text-xs font-mono uppercase tracking-wider text-slate-400">04 / Distributed Compute</p>
+                <p class="text-sm font-semibold text-white mt-0.5">Edge Computing</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Clean Abstract Geometric Architecture Visual (SVG) -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="w-full max-w-md bg-navy-800/70 border border-slate-700/80 rounded-2xl p-6 sm:p-8 shadow-2xl backdrop-blur-sm">
+              <div class="flex items-center justify-between border-b border-slate-700/70 pb-4 mb-6">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-slate-600"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-gold-500"></span>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">PTD // UNIFIED STACK</span>
+              </div>
+
+              <!-- Crisp Abstract Geometric Architecture Diagram -->
+              <svg viewBox="0 0 360 260" class="w-full h-auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Abstract architectural integration diagram connecting AI, RPA, Robotics, and Edge Computing layers">
+                <!-- Subtle isometric/layered architectural planes -->
+                <rect x="24" y="18" width="312" height="48" rx="8" fill="#0B192C" stroke="#2A4A77" stroke-width="1.5"/>
+                <circle cx="48" cy="42" r="6" fill="#C59B27"/>
+                <text x="66" y="40" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12" font-weight="600">Cognitive Layer — AI / ML Models</text>
+                <text x="66" y="54" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">Vision • Predictive Inference • Private LLMs</text>
+
+                <!-- Connector Lines -->
+                <line x1="110" y1="66" x2="110" y2="86" stroke="#C59B27" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <line x1="250" y1="66" x2="250" y2="86" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+                <!-- Layer 2 -->
+                <rect x="24" y="86" width="312" height="48" rx="8" fill="#0B192C" stroke="#2A4A77" stroke-width="1.5"/>
+                <rect x="42" y="104" width="12" height="12" rx="2" stroke="#C59B27" stroke-width="1.8"/>
+                <text x="66" y="108" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="12" font-weight="600">Orchestration Layer — RPA Bots</text>
+                <text x="66" y="122" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9.5">ERP Bridges • IDP • Deterministic Workflows</text>
+
+                <!-- Connector Lines -->
+                <line x1="110" y1="134" x2="110" y2="154" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3"/>
+                <line x1="250" y1="134" x2="250" y2="154" stroke="#C59B27" stroke-width="1.5" stroke-dasharray="3 3"/>
+
+                <!-- Layer 3 Split: Robotics & Edge Computing -->
+                <rect x="24" y="154" width="148" height="84" rx="8" fill="#0B192C" stroke="#C59B27" stroke-opacity="0.65" stroke-width="1.5"/>
+                <polygon points="44,172 52,186 36,186" stroke="#C59B27" stroke-width="1.6" fill="none"/>
+                <text x="36" y="206" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Robotics Systems</text>
+                <text x="36" y="222" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">ROS2 • PLC • Actuators</text>
+
+                <rect x="188" y="154" width="148" height="84" rx="8" fill="#0B192C" stroke="#2A4A77" stroke-width="1.5"/>
+                <rect x="200" y="171" width="14" height="14" rx="2" stroke="#E2B842" stroke-width="1.6"/>
+                <text x="200" y="206" fill="#F8FAFC" font-family="Inter, sans-serif" font-size="11.5" font-weight="600">Edge Computing</text>
+                <text x="200" y="222" fill="#94A3B8" font-family="JetBrains Mono, monospace" font-size="9">GPU • Gateways • RTOS</text>
+              </svg>
+
+              <div class="mt-5 pt-4 border-t border-slate-700/70 flex items-center justify-between text-xs text-slate-400">
+                <span>Architecture-First Delivery</span>
+                <span class="font-mono text-gold-400">ISO-Aligned Security</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 2. CORE SERVICES SECTION (#services)                                  -->
+    <!-- ===================================================================== -->
+    <section id="services" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Section Header -->
+        <div class="max-w-3xl">
+          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-gold-600 mb-2">Core Engineering Capabilities</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+            Four Integrated Pillars of Digital &amp; Physical Automation
+          </h2>
+          <p class="mt-4 text-base sm:text-lg text-slate-600 leading-relaxed">
+            Whether deployed independently or orchestrated as a unified end-to-end system—paired with custom iOS and Android mobile development for operator consoles and executive dashboards—our engineering practices focus on reliability, maintainability, and measurable operational return.
+          </p>
+        </div>
+
+        <!-- Interactive Pillar Selector Tabs (Mobile-Friendly) + Detailed Grid -->
+        <div class="mt-10 flex flex-wrap gap-2 border-b border-slate-200 pb-4" role="tablist" aria-label="Service Pillars Filter">
+          <button type="button" data-service-filter="all" class="service-tab active px-4 py-2 rounded-lg text-sm font-semibold bg-navy-900 text-white transition-all">
+            All Capabilities (4)
+          </button>
+          <button type="button" data-service-filter="aiml" class="service-tab px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            AI &amp; Machine Learning
+          </button>
+          <button type="button" data-service-filter="rpa" class="service-tab px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            Robotic Process Automation
+          </button>
+          <button type="button" data-service-filter="robotics" class="service-tab px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            Robotics
+          </button>
+          <button type="button" data-service-filter="edge" class="service-tab px-4 py-2 rounded-lg text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+            Edge Computing
+          </button>
+        </div>
+
+        <!-- 4 Service Cards Grid -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Pillar 1: AI & Machine Learning -->
+          <article data-service-card="aiml" class="service-card group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white p-7 sm:p-8 shadow-subtle hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="cpu" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200/70 text-slate-700">01 // AI &amp; ML</span>
+              </div>
+              <h3 class="mt-6 text-xl font-bold text-navy-900">AI &amp; Machine Learning Engineering</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Production machine learning pipelines engineered for data privacy, low-latency inference, and domain-specific accuracy across cloud, edge hardware, and mobile interfaces.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Computer Vision &amp; Defect Detection:</strong> Real-time optical inspection and visual telemetry.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Private LLM &amp; RAG Workflows:</strong> Domain-grounded enterprise knowledge retrieval delivered to web and mobile clients with zero data leakage.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Predictive Forecasting &amp; MLOps:</strong> Demand modeling, predictive maintenance, and automated model drift monitoring.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-200/80 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">PyTorch • ONNX • TensorRT • Vector DBs</span>
+              <a href="#contact" class="text-sm font-semibold text-navy-900 group-hover:text-gold-600 inline-flex items-center gap-1 transition-colors">
+                <span>Discuss AI Scope</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Pillar 2: Robotic Process Automation (RPA) -->
+          <article data-service-card="rpa" class="service-card group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white p-7 sm:p-8 shadow-subtle hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="workflow" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200/70 text-slate-700">02 // RPA</span>
+              </div>
+              <h3 class="mt-6 text-xl font-bold text-navy-900">Robotic Process Automation (RPA)</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Eliminate repetitive manual back-office bottlenecks by connecting legacy ERP, mainframe, and SaaS platforms through resilient digital workers, mobile approval apps, and API orchestration.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>End-to-End Workflow Orchestration:</strong> Attended and unattended bots for finance, HR, and compliance operations.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Intelligent Document Processing (IDP):</strong> Automated extraction and validation from invoices, bills of lading, and mobile-captured claims.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Legacy System Bridging:</strong> Non-invasive UI and database integration where modern APIs do not exist.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-200/80 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">UiPath • Automation Anywhere • Python RPA</span>
+              <a href="#contact" class="text-sm font-semibold text-navy-900 group-hover:text-gold-600 inline-flex items-center gap-1 transition-colors">
+                <span>Discuss RPA Scope</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Pillar 3: Robotics & Autonomous Systems -->
+          <article data-service-card="robotics" class="service-card group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white p-7 sm:p-8 shadow-subtle hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="bot" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200/70 text-slate-700">03 // ROBOTICS</span>
+              </div>
+              <h3 class="mt-6 text-xl font-bold text-navy-900">Robotics &amp; Autonomous Systems</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Software and embedded control systems for Autonomous Mobile Robots (AMRs), robotic workcells, and mobile operator consoles that bridge physical hardware with enterprise MES/WMS.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>AMR Navigation &amp; Fleet Coordination:</strong> SLAM mapping, path planning, and multi-robot traffic scheduling.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Sensor Fusion &amp; Embedded Control:</strong> Deterministic real-time integration of LiDAR, depth cameras, and PLC actuators.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Digital Twin &amp; Mobile Teleoperation:</strong> Physics-accurate validation paired with tablet and mobile development for fleet diagnostics.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-200/80 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">ROS 2 • C++ • Real-Time OS • VDA 5050</span>
+              <a href="#contact" class="text-sm font-semibold text-navy-900 group-hover:text-gold-600 inline-flex items-center gap-1 transition-colors">
+                <span>Discuss Robotics Scope</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- Pillar 4: Edge Computing -->
+          <article data-service-card="edge" class="service-card group rounded-2xl border border-slate-200 bg-slate-50/60 hover:bg-white p-7 sm:p-8 shadow-subtle hover:shadow-card transition-all duration-300 flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-4">
+                <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center shrink-0">
+                  <i data-lucide="server" class="w-6 h-6"></i>
+                </div>
+                <span class="text-xs font-mono uppercase tracking-wider px-2.5 py-1 rounded bg-slate-200/70 text-slate-700">04 // EDGE COMPUTING</span>
+              </div>
+              <h3 class="mt-6 text-xl font-bold text-navy-900">Edge Computing &amp; Industrial IoT</h3>
+              <p class="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                Ultra-low-latency edge compute nodes, on-premises inference appliances, and custom mobile development (iOS/Android field apps) that keep critical operations running without cloud round-trips.
+              </p>
+              <ul class="mt-6 space-y-2.5 text-sm text-slate-700">
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>On-Premises &amp; Industrial Edge Inference:</strong> Sub-millisecond local stream processing on ruggedized GPU/NPU gateways.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Protocol Gateways &amp; Telemetry Pipelines:</strong> Deterministic MQTT, OPC-UA, and Modbus ingestion with store-and-forward resilience.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <i data-lucide="check-circle-2" class="w-4 h-4 text-gold-600 shrink-0 mt-0.5"></i>
+                  <span><strong>Connected Field Mobility &amp; Device Control:</strong> Offline-first mobile development with BLE/Wi-Fi/LoRa Mesh Direct diagnostics and MDM security.</span>
+                </li>
+              </ul>
+            </div>
+            <div class="mt-7 pt-5 border-t border-slate-200/80 flex items-center justify-between">
+              <span class="text-xs font-mono text-slate-500">NVIDIA Jetson • Edge Linux • MQTT • OPC-UA</span>
+              <a href="#contact" class="text-sm font-semibold text-navy-900 group-hover:text-gold-600 inline-flex items-center gap-1 transition-colors">
+                <span>Discuss Edge Scope</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 3. INDUSTRY SOLUTIONS / VERTICALS (#solutions)                        -->
+    <!-- ===================================================================== -->
+    <section id="solutions" class="py-20 lg:py-28 bg-slate-50 bg-arch-grid-light border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="text-xs font-mono font-semibold uppercase tracking-widest text-gold-600 mb-2">Industry Verticals</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+              Applied Solutions Engineered for Regulated &amp; Complex Sectors
+            </h2>
+          </div>
+          <p class="text-sm sm:text-base text-slate-600 max-w-md">
+            We tailor compliance controls, edge latency budgets, and human-in-the-loop safeguards to the operational realities of each sector.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Vertical 1 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-subtle hover:border-navy-700/40 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-navy-900/5 text-navy-900 flex items-center justify-center mb-5">
+              <i data-lucide="factory" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Manufacturing &amp; Logistics</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Edge-hosted vision QA, warehouse AMR fleet orchestration, predictive equipment telemetry, and custom mobile development for ruggedized barcode/RFID floor devices.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500">
+              Robotics • Edge Computing • Vision AI
+            </div>
+          </div>
+
+          <!-- Vertical 2 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-subtle hover:border-navy-700/40 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-navy-900/5 text-navy-900 flex items-center justify-center mb-5">
+              <i data-lucide="landmark" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Banking &amp; Financial Services</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Auditable RPA reconciliation bots, KYC/AML document intelligence, branch edge appliances, and biometric mobile development for secure client banking interfaces.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500">
+              RPA • Predictive ML • Private AI
+            </div>
+          </div>
+
+          <!-- Vertical 3 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-subtle hover:border-navy-700/40 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-navy-900/5 text-navy-900 flex items-center justify-center mb-5">
+              <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Healthcare &amp; Life Sciences</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              HIPAA-aligned claims processing automation, laboratory sample handling robotics, on-device edge diagnostics, and patient/clinician mobile development.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500">
+              Private AI • IDP • Lab Robotics
+            </div>
+          </div>
+
+          <!-- Vertical 4 -->
+          <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-subtle hover:border-navy-700/40 transition-all">
+            <div class="w-10 h-10 rounded-lg bg-navy-900/5 text-navy-900 flex items-center justify-center mb-5">
+              <i data-lucide="building-2" class="w-5 h-5"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Enterprise &amp; Field Operations</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Distributed substation edge gateways, cross-ERP procurement automation, and offline-capable mobile development for field dispatch and inspection teams.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500">
+              Edge Computing • RPA • RAG
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 4. ABOUT US & ENGINEERING PHILOSOPHY (#about)                         -->
+    <!-- ===================================================================== -->
+    <section id="about" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Left Narrative -->
+          <div class="lg:col-span-6 space-y-6">
+            <p class="text-xs font-mono font-semibold uppercase tracking-widest text-gold-600">About PTD Solutions</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+              Pragmatic Systems Engineering Over Experimental Hype
+            </h2>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Founded by systems architects, automation specialists, and embedded engineers, PTD Solutions exists to close the gap between promising prototypes and resilient production infrastructure.
+            </p>
+            <p class="text-base text-slate-600 leading-relaxed">
+              Enterprise technology rarely operates in a greenfield vacuum. We specialize in integrating modern AI models, deterministic RPA bots, physical robotics, and distributed edge computing—alongside custom enterprise mobile development—directly into your existing ERP, MES, and security perimeter with full code ownership and zero proprietary lock-in.
+            </p>
+
+            <!-- 4 Core Principles -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5 font-semibold text-navy-900 text-sm">
+                  <i data-lucide="shield-check" class="w-4 h-4 text-gold-600"></i>
+                  <span>Data Sovereignty First</span>
+                </div>
+                <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  Deploy in your VPC or on-premises edge hardware so proprietary weights and operational data stay under your control.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5 font-semibold text-navy-900 text-sm">
+                  <i data-lucide="layers" class="w-4 h-4 text-gold-600"></i>
+                  <span>Zero Vendor Lock-In</span>
+                </div>
+                <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  Open standards, modular APIs, and complete IP transfer with thorough architectural documentation.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5 font-semibold text-navy-900 text-sm">
+                  <i data-lucide="gauge" class="w-4 h-4 text-gold-600"></i>
+                  <span>Measurable Unit Economics</span>
+                </div>
+                <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  Every engagement begins with baseline cycle-time, error-rate, and infrastructure cost benchmarks.
+                </p>
+              </div>
+
+              <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                <div class="flex items-center gap-2.5 font-semibold text-navy-900 text-sm">
+                  <i data-lucide="git-merge" class="w-4 h-4 text-gold-600"></i>
+                  <span>Legacy Coexistence</span>
+                </div>
+                <p class="mt-1.5 text-xs text-slate-600 leading-relaxed">
+                  Seamless interoperability with SAP, Oracle, custom SQL backends, and industrial PLC protocols.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Engineering Benchmarks & Governance Card -->
+          <div class="lg:col-span-6">
+            <div class="bg-navy-900 text-white rounded-2xl p-8 sm:p-10 shadow-xl relative overflow-hidden">
+              <div class="absolute top-0 right-0 w-48 h-48 bg-gold-500/10 rounded-full blur-2xl pointer-events-none"></div>
+              
+              <span class="text-xs font-mono uppercase tracking-widest text-gold-400">Operational Benchmarks</span>
+              <h3 class="mt-2 text-2xl font-bold text-white">Built for Mission-Critical Uptime</h3>
+              <p class="mt-3 text-sm text-slate-300 leading-relaxed">
+                Our cross-functional engineering squads combine software reliability engineering (SRE) practices with hardware-in-the-loop edge validation.
+              </p>
+
+              <div class="mt-8 grid grid-cols-2 gap-6 border-y border-slate-800 py-6">
+                <div>
+                  <div class="text-3xl sm:text-4xl font-bold text-gold-400 font-mono">99.9%</div>
+                  <div class="mt-1 text-xs sm:text-sm text-slate-300">Target SLA for Production RPA &amp; Cloud Inference</div>
+                </div>
+                <div>
+                  <div class="text-3xl sm:text-4xl font-bold text-white font-mono">4–6 Wks</div>
+                  <div class="mt-1 text-xs sm:text-sm text-slate-300">Typical Time to Validated Proof of Concept</div>
+                </div>
+                <div>
+                  <div class="text-3xl sm:text-4xl font-bold text-white font-mono">100%</div>
+                  <div class="mt-1 text-xs sm:text-sm text-slate-300">Client Source Code &amp; Model Weights Ownership</div>
+                </div>
+                <div>
+                  <div class="text-3xl sm:text-4xl font-bold text-gold-400 font-mono">4 Pillars</div>
+                  <div class="mt-1 text-xs sm:text-sm text-slate-300">Unified AI, RPA, Robotics &amp; Edge Delivery</div>
+                </div>
+              </div>
+
+              <div class="mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="text-xs text-slate-400">
+                  Need an architecture review of an existing initiative?
+                </div>
+                <a href="#contact" class="inline-flex items-center gap-1.5 text-sm font-semibold text-gold-400 hover:text-gold-300 transition-colors">
+                  <span>Request Technical Audit</span>
+                  <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 5. DELIVERY METHODOLOGY / PROCESS (#process)                          -->
+    <!-- ===================================================================== -->
+    <section id="process" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-gold-600 mb-2">Delivery Methodology</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+            Structured Execution from Discovery to Production
+          </h2>
+          <p class="mt-4 text-base text-slate-600 leading-relaxed">
+            A transparent four-stage engineering lifecycle designed to de-risk technical complexity early and establish clear acceptance gates at every milestone.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          
+          <!-- Step 1 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-subtle relative">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-sm font-bold text-gold-600 bg-gold-500/10 px-3 py-1 rounded-md">STEP 01</span>
+              <i data-lucide="compass" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Discovery &amp; Architecture Audit</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Map current workflows, data readiness, hardware constraints, and security policies. Deliver a quantified ROI model and target system blueprint.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500">
+              Deliverable: Architecture Spec &amp; ROI Case
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-subtle relative">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-sm font-bold text-gold-600 bg-gold-500/10 px-3 py-1 rounded-md">STEP 02</span>
+              <i data-lucide="flask-conical" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Rapid Prototyping &amp; PoC</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Build an interactive functional prototype, trained baseline model, or sandboxed RPA/robotics simulation using real representative data.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500">
+              Deliverable: Validated Working PoC
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-subtle relative">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-sm font-bold text-gold-600 bg-gold-500/10 px-3 py-1 rounded-md">STEP 03</span>
+              <i data-lucide="code-2" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Production Engineering &amp; Integration</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Harden codebases with automated CI/CD, security testing, ERP/MES connectors, edge deployment pipelines, mobile application releases, and operator training.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500">
+              Deliverable: Production Release &amp; Docs
+            </div>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-slate-200 shadow-subtle relative">
+            <div class="flex items-center justify-between mb-5">
+              <span class="font-mono text-sm font-bold text-gold-600 bg-gold-500/10 px-3 py-1 rounded-md">STEP 04</span>
+              <i data-lucide="activity" class="w-5 h-5 text-slate-400"></i>
+            </div>
+            <h3 class="text-lg font-bold text-navy-900">Managed Optimization &amp; Support</h3>
+            <p class="mt-2.5 text-sm text-slate-600 leading-relaxed">
+              Continuous edge telemetry monitoring, ML model retraining, bot exception handling, and companion mobile OS compatibility updates under clear SLAs.
+            </p>
+            <div class="mt-5 pt-4 border-t border-slate-100 text-xs font-mono text-slate-500">
+              Deliverable: 24/7 Telemetry &amp; SLA Support
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 6. FEATURED CASE STUDIES / PROJECTS (#projects)                       -->
+    <!-- ===================================================================== -->
+    <section id="projects" class="py-20 lg:py-28 bg-white border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <p class="text-xs font-mono font-semibold uppercase tracking-widest text-gold-600 mb-2">Case Studies &amp; Deployments</p>
+            <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+              Representative Engineering Outcomes
+            </h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Case Study Category Filter">
+            <button type="button" data-case-filter="all" class="case-filter-btn active px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy-900 text-white transition-colors">
+              All Deployments
+            </button>
+            <button type="button" data-case-filter="ai-robotics" class="case-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+              AI &amp; Robotics
+            </button>
+            <button type="button" data-case-filter="rpa" class="case-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+              Enterprise RPA
+            </button>
+            <button type="button" data-case-filter="edge" class="case-filter-btn px-3.5 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 transition-colors">
+              Edge Computing
+            </button>
+          </div>
+        </div>
+
+        <!-- Case Study Cards Grid -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
+          
+          <!-- Case Study 1 -->
+          <article data-case-category="ai-robotics" class="case-card rounded-2xl border border-slate-200 bg-slate-50/70 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-semibold text-gold-600 uppercase">AI / Computer Vision + Edge</span>
+                <span class="text-xs font-mono text-slate-500">Automotive Components</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-navy-900">
+                Sub-50ms Inline Optical Defect Inspection System
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                Engineered an edge-deployed vision inference pipeline paired with high-speed industrial line cameras and PLC rejection triggers to detect micro-fractures on precision-machined assemblies.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xl font-bold text-navy-900 font-mono">-68%</p>
+                <p class="text-xs text-slate-500">False-Positive Scrap Rate</p>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-navy-900 font-mono">38 ms</p>
+                <p class="text-xs text-slate-500">End-to-End Edge Inference</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 2 -->
+          <article data-case-category="rpa" class="case-card rounded-2xl border border-slate-200 bg-slate-50/70 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-semibold text-gold-600 uppercase">RPA + Intelligent Document Processing</span>
+                <span class="text-xs font-mono text-slate-500">Global Logistics &amp; Finance</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-navy-900">
+                Multi-Currency Freight Audit &amp; ERP Reconciliation
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                Deployed unattended RPA workers combined with structured OCR extraction to ingest bills of lading, cross-check rate cards, and post reconciled journal entries into SAP.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xl font-bold text-navy-900 font-mono">14,500+</p>
+                <p class="text-xs text-slate-500">Hours Reclaimed Annually</p>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-navy-900 font-mono">99.4%</p>
+                <p class="text-xs text-slate-500">Straight-Through Processing</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 3 -->
+          <article data-case-category="ai-robotics" class="case-card rounded-2xl border border-slate-200 bg-slate-50/70 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-semibold text-gold-600 uppercase">Robotics Fleet Middleware</span>
+                <span class="text-xs font-mono text-slate-500">Distribution &amp; Warehousing</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-navy-900">
+                Heterogeneous AMR Traffic &amp; WMS Orchestration Hub
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                Built a ROS 2 and VDA 5050 compliant middleware bridge—with a companion tablet mobile development console—allowing mixed-vendor autonomous mobile robots to dynamically receive pick-tasks and avoid aisle deadlocks.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xl font-bold text-navy-900 font-mono">+31%</p>
+                <p class="text-xs text-slate-500">Order Fulfillment Throughput</p>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-navy-900 font-mono">45+ Units</p>
+                <p class="text-xs text-slate-500">Coordinated Active AMRs</p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Case Study 4 -->
+          <article data-case-category="edge" class="case-card rounded-2xl border border-slate-200 bg-slate-50/70 p-7 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-mono font-semibold text-gold-600 uppercase">Edge Computing + Field Mobility</span>
+                <span class="text-xs font-mono text-slate-500">Energy &amp; Utilities</span>
+              </div>
+              <h3 class="mt-3 text-xl font-bold text-navy-900">
+                Edge Gateway Telemetry &amp; Offline-First Mobile Inspection Platform
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                Deployed ruggedized substation edge computing gateways paired with custom iOS/Android mobile development featuring encrypted local storage, Bluetooth sensor diagnostics, and automated compliance reporting.
+              </p>
+            </div>
+            <div class="mt-6 pt-5 border-t border-slate-200 grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-xl font-bold text-navy-900 font-mono">2,200+</p>
+                <p class="text-xs text-slate-500">Active Field Engineers</p>
+              </div>
+              <div>
+                <p class="text-xl font-bold text-navy-900 font-mono">42 Min</p>
+                <p class="text-xs text-slate-500">Saved Per Site Inspection</p>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 7. INSIGHTS & TECHNICAL BRIEFINGS (#insights)                         -->
+    <!-- ===================================================================== -->
+    <section id="insights" class="py-20 lg:py-28 bg-slate-50 border-b border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <p class="text-xs font-mono font-semibold uppercase tracking-widest text-gold-600 mb-2">Insights &amp; Resources</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+            Engineering Briefings &amp; Architectural Notes
+          </h2>
+          <p class="mt-4 text-base text-slate-600">
+            Practical technical guidance from our leads on scaling automation, edge robotics, and enterprise mobility.
+          </p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+          
+          <!-- Insight 1 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-subtle flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-slate-500">
+                <span class="text-gold-600 font-semibold">AI ARCHITECTURE</span>
+                <span>6 MIN READ</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-navy-900 leading-snug">
+                Deploying Private RAG Pipelines Without Exposing Sensitive ERP Records
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                A reference architecture for role-based document chunking, local embedding generation, and deterministic citation verification inside enterprise VPCs.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <button type="button" onclick="openInsightModal(0)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors">
+                <span>Read Executive Summary</span>
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Insight 2 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-subtle flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-slate-500">
+                <span class="text-gold-600 font-semibold">RPA &amp; OPERATIONS</span>
+                <span>5 MIN READ</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-navy-900 leading-snug">
+                Combining Deterministic RPA Bots with Probabilistic AI Document Parsers
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                How confidence thresholds and human-in-the-loop exception queues prevent silent data corruption in automated finance and supply-chain workflows.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <button type="button" onclick="openInsightModal(1)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors">
+                <span>Read Executive Summary</span>
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+          <!-- Insight 3 -->
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-subtle flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between text-xs font-mono text-slate-500">
+                <span class="text-gold-600 font-semibold">EDGE &amp; MOBILE</span>
+                <span>7 MIN READ</span>
+              </div>
+              <h3 class="mt-3 text-lg font-bold text-navy-900 leading-snug">
+                Designing Low-Latency Mobile Operator Consoles for ROS 2 Edge Fleets
+              </h3>
+              <p class="mt-3 text-sm text-slate-600 leading-relaxed">
+                Best practices for edge gateway aggregation, WebRTC telemetry streaming, fallback local Wi-Fi diagnostics, and native mobile development on tablet devices.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-slate-100">
+              <button type="button" onclick="openInsightModal(2)" class="inline-flex items-center gap-1.5 text-sm font-semibold text-navy-900 hover:text-gold-600 transition-colors">
+                <span>Read Executive Summary</span>
+                <i data-lucide="book-open" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8. CONTACT & CONSULTATION SECTION (#contact)                          -->
+    <!-- ===================================================================== -->
+    <section id="contact" class="py-20 lg:py-28 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          
+          <!-- Left Generic Corporate Contact & Address Block (Easily Editable) -->
+          <div class="lg:col-span-5 space-y-8">
+            <div>
+              <p class="text-xs font-mono font-semibold uppercase tracking-widest text-gold-600 mb-2">Contact Us</p>
+              <h2 class="text-3xl sm:text-4xl font-bold text-navy-900 tracking-tight">
+                Initiate a Technical Discovery Conversation
+              </h2>
+              <p class="mt-4 text-base text-slate-600 leading-relaxed">
+                Share your operational challenge, target timeline, or architectural requirements. A senior solutions architect will respond within one business day.
+              </p>
+            </div>
+
+            <!-- GENERIC PLACEHOLDER ADDRESS & CONTACT DETAILS CARD -->
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-6 sm:p-7 space-y-5">
+              <div class="flex items-start gap-4">
+                <div class="w-10 h-10 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="map-pin" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-navy-900 uppercase tracking-wider">Headquarters Address</h3>
+                  <!-- Office address -->
+                  <p class="mt-1 text-sm text-slate-600 leading-relaxed">
+                    1st Floor, JVT Shopping Complex,<br />
+                    Jalvayu Towers, Lower Tank Bund,<br />
+                    Hyderabad, Telangana, India. 500080
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex items-start gap-4 pt-4 border-t border-slate-200/80">
+                <div class="w-10 h-10 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="mail" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-navy-900 uppercase tracking-wider">Direct Inquiries</h3>
+                  <!-- Corporate email & mobile -->
+                  <p class="mt-1 text-sm text-slate-600">
+                    Email: <a href="mailto:team@ptd.solutions" class="text-navy-900 font-medium hover:text-gold-600 underline decoration-slate-300">team@ptd.solutions</a>
+                  </p>
+                  <p class="mt-1 text-sm text-slate-600">
+                    Mobile: <a href="tel:+918330960906" class="text-navy-900 font-medium hover:text-gold-600">+91 833 096 0906</a>
+                  </p>
+                </div>
+              </div>
+
+              
+              <div class="flex items-start gap-4 pt-4 border-t border-slate-200/80">
+                <div class="w-10 h-10 rounded-lg bg-navy-900 text-gold-400 flex items-center justify-center shrink-0 mt-0.5">
+                  <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="text-sm font-bold text-navy-900 uppercase tracking-wider">Business Hours</h3>
+                  <p class="mt-1 text-sm text-slate-600">
+                    Monday – Friday: 09:00 AM – 06:00 PM<br />
+                    <span class="text-xs text-slate-500"></span>
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Interactive Consultation Inquiry Form -->
+          <div class="lg:col-span-7">
+            <div class="rounded-2xl bg-white border border-slate-200 shadow-card p-7 sm:p-10">
+              <h3 class="text-xl font-bold text-navy-900">Project &amp; Consultation Brief</h3>
+              <p class="mt-1.5 text-sm text-slate-500">All fields marked with * are required.</p>
+
+              <!-- Form Confirmation Message Box (Hidden until submit) -->
+              <div id="form-success-box" class="hidden mt-6 p-5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900" role="alert">
+                <div class="flex items-start gap-3">
+                  <i data-lucide="check-circle" class="w-5 h-5 text-emerald-600 shrink-0 mt-0.5"></i>
+                  <div>
+                    <h4 class="font-bold text-sm">Consultation Request Logged</h4>
+                    <p id="form-success-text" class="mt-1 text-sm text-emerald-800">
+                      Thank you. Your inquiry has been routed to our engineering leads.
+                    </p>
+                    <button type="button" id="reset-form-btn" class="mt-3 text-xs font-semibold underline text-emerald-900 hover:text-emerald-700">
+                      Submit another inquiry
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <form id="consultation-form" class="mt-6 space-y-5" novalidate>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="fullName" class="block text-sm font-medium text-slate-700 mb-1.5">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required placeholder="Alex Morgan"
+                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all" />
+                  </div>
+                  <div>
+                    <label for="workEmail" class="block text-sm font-medium text-slate-700 mb-1.5">Work Email *</label>
+                    <input type="email" id="workEmail" name="workEmail" required placeholder="alex.morgan@company.com"
+                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all" />
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <div>
+                    <label for="company" class="block text-sm font-medium text-slate-700 mb-1.5">Company / Organization *</label>
+                    <input type="text" id="company" name="company" required placeholder="Acme Manufacturing Corp"
+                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all" />
+                  </div>
+                  <div>
+                    <label for="interest" class="block text-sm font-medium text-slate-700 mb-1.5">Primary Area of Interest *</label>
+                    <select id="interest" name="interest" required
+                      class="w-full px-4 py-2.5 rounded-lg border border-slate-300 bg-white text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all">
+                      <option value="AI & Machine Learning">AI &amp; Machine Learning</option>
+                      <option value="Robotic Process Automation (RPA)">Robotic Process Automation (RPA)</option>
+                      <option value="Robotics & Autonomous Systems">Robotics &amp; Autonomous Systems</option>
+                      <option value="Edge Computing & Industrial IoT">Edge Computing &amp; Industrial IoT</option>
+                      <option value="Multi-Disciplinary & Mobile Integration">Multi-Disciplinary &amp; Mobile Integration</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="projectBrief" class="block text-sm font-medium text-slate-700 mb-1.5">Project Overview &amp; Objectives *</label>
+                  <textarea id="projectBrief" name="projectBrief" rows="4" required placeholder="Briefly describe your workflow, target hardware/software environment, or desired outcomes..."
+                    class="w-full px-4 py-2.5 rounded-lg border border-slate-300 text-slate-900 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-all"></textarea>
+                </div>
+
+                <!-- Validation Error Inline Message -->
+                <p id="form-error-msg" class="hidden text-xs font-medium text-red-600" role="alert">
+                  Please complete all required fields with a valid work email address.
+                </p>
+
+                <div class="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <span class="text-xs text-slate-500">Protected by mutual confidentiality standards.<br>NDA available prior to technical architecture review..</span>
+                  <button type="submit" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm transition-all shadow-sm">
+                    <span>Submit Inquiry</span>
+                    <i data-lucide="send" class="w-4 h-4 text-gold-400"></i>
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (Multi-Column with All Menu Links & Generic Address/Legal)     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-navy-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10">
+        
+        <!-- Brand & Generic Address Summary -->
+        <div class="lg:col-span-4 space-y-4">
+          <a href="#home" class="inline-flex items-center group focus:outline-none" aria-label="PTD Solutions Home">
+            <img
+              src="logo.jpg"
+              alt="PTD Solutions — Orchestrating Intelligence"
+              class="h-20 sm:h-24 w-auto object-contain"
+            />
+          </a>
+          <p class="text-sm text-slate-400 leading-relaxed max-w-sm">
+            Applied AI &amp; Machine Learning, Robotic Process Automation, Autonomous Robotics, and Edge Computing—complemented by enterprise mobile development.
+          </p>
+          <div class="pt-2 text-xs text-slate-400 space-y-1 font-mono">
+            <p>1st Floor, JVT Shopping Complex, Jalvayu Towers, Lower Tank Bund, Hyderabad, Telangana, India. 500080</p>
+            <p>team@ptd.solutions • +91 833 096 0906</p>
+          </div>
+        </div>
+
+        <!-- Navigation Column 1 -->
+        <div class="lg:col-span-2">
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">Navigation</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#home" class="hover:text-gold-400 transition-colors">Home</a></li>
+            <li><a href="#services" class="hover:text-gold-400 transition-colors">Services</a></li>
+            <li><a href="#solutions" class="hover:text-gold-400 transition-colors">Solutions</a></li>
+            <li><a href="#about" class="hover:text-gold-400 transition-colors">About Us</a></li>
+          </ul>
+        </div>
+
+        <!-- Navigation Column 2 -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">Delivery &amp; Resources</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#process" class="hover:text-gold-400 transition-colors">Process &amp; Methodology</a></li>
+            <li><a href="#projects" class="hover:text-gold-400 transition-colors">Case Studies</a></li>
+            <li><a href="#insights" class="hover:text-gold-400 transition-colors">Insights &amp; Briefings</a></li>
+            <li><a href="#contact" class="hover:text-gold-400 transition-colors">Contact &amp; Consultation</a></li>
+          </ul>
+        </div>
+
+        <!-- Capabilities Quick Links -->
+        <div class="lg:col-span-3">
+          <h4 class="text-xs font-mono font-semibold uppercase tracking-wider text-white mb-4">Practice Areas</h4>
+          <ul class="space-y-2.5 text-sm">
+            <li><a href="#services" class="hover:text-gold-400 transition-colors">AI &amp; Machine Learning</a></li>
+            <li><a href="#services" class="hover:text-gold-400 transition-colors">Robotic Process Automation</a></li>
+            <li><a href="#services" class="hover:text-gold-400 transition-colors">Autonomous Robotics</a></li>
+            <li><a href="#services" class="hover:text-gold-400 transition-colors">Edge Computing Systems</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Bottom Copyright & Legal Bar -->
+      <div class="mt-12 pt-8 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>&copy; <span id="current-year"></span> PTD Solutions. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <a href="#contact" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+          <a href="#contact" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+          <a href="#contact" class="hover:text-slate-300 transition-colors">Security &amp; Compliance</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL FOR INSIGHTS EXECUTIVE SUMMARY PREVIEW                           -->
+  <!-- ===================================================================== -->
+  <div id="insight-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+        <span id="modal-tag" class="text-xs font-mono font-semibold text-gold-600 uppercase">BRIEFING</span>
+        <button type="button" id="close-modal-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-navy-900 hover:bg-slate-100" aria-label="Close briefing modal">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <h3 id="modal-title" class="mt-4 text-xl font-bold text-navy-900"></h3>
+      <div id="modal-body" class="mt-4 text-sm text-slate-600 space-y-3 leading-relaxed"></div>
+      <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between">
+        <span class="text-xs text-slate-400">PTD Solutions Engineering Practice</span>
+        <a href="#contact" onclick="closeInsightModal()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-navy-900 text-white text-xs font-semibold hover:bg-navy-800 transition-colors">
+          <span>Discuss This Architecture</span>
+          <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-gold-400"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- VANILLA JAVASCRIPT INTERACTIVITY                                      -->
+  <!-- ===================================================================== -->
+  <script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+
+    // Set dynamic copyright year
+    document.getElementById('current-year').textContent = new Date().getFullYear();
+
+    // -----------------------------------------------------------------------
+    // 1. Mobile Navigation Drawer Toggle
+    // -----------------------------------------------------------------------
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    function toggleMobileMenu(forceClose = false) {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      if (forceClose || !isHidden) {
+        mobileMenu.classList.add('hidden');
+        iconOpen.classList.remove('hidden');
+        iconClose.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      } else {
+        mobileMenu.classList.remove('hidden');
+        iconOpen.classList.add('hidden');
+        iconClose.classList.remove('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      }
+    }
+
+    mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+    mobileNavLinks.forEach(link => {
+      link.addEventListener('click', () => toggleMobileMenu(true));
+    });
+
+    // -----------------------------------------------------------------------
+    // 2. Active Section Highlighting on Scroll
+    // -----------------------------------------------------------------------
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    function updateActiveNav() {
+      const scrollY = window.scrollY + 140;
+      sections.forEach(section => {
+        const top = section.offsetTop;
+        const height = section.offsetHeight;
+        const id = section.getAttribute('id');
+
+        if (scrollY >= top && scrollY < top + height) {
+          navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === `#${id}`) {
+              link.classList.add('active');
+            }
+          });
+        }
+      });
+    }
+    window.addEventListener('scroll', updateActiveNav, { passive: true });
+    updateActiveNav();
+
+    // -----------------------------------------------------------------------
+    // 3. Core Services Interactive Filter Tabs
+    // -----------------------------------------------------------------------
+    const serviceTabs = document.querySelectorAll('.service-tab');
+    const serviceCards = document.querySelectorAll('.service-card');
+
+    serviceTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const filter = tab.getAttribute('data-service-filter');
+
+        // Update tab styles
+        serviceTabs.forEach(t => {
+          t.classList.remove('active', 'bg-navy-900', 'text-white', 'font-semibold');
+          t.classList.add('bg-slate-100', 'text-slate-700', 'font-medium');
+        });
+        tab.classList.add('active', 'bg-navy-900', 'text-white', 'font-semibold');
+        tab.classList.remove('bg-slate-100', 'text-slate-700', 'font-medium');
+
+        // Filter cards
+        serviceCards.forEach(card => {
+          const category = card.getAttribute('data-service-card');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 4. Case Studies Filter
+    // -----------------------------------------------------------------------
+    const caseFilterBtns = document.querySelectorAll('.case-filter-btn');
+    const caseCards = document.querySelectorAll('.case-card');
+
+    caseFilterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-case-filter');
+
+        caseFilterBtns.forEach(b => {
+          b.classList.remove('active', 'bg-navy-900', 'text-white', 'font-semibold');
+          b.classList.add('bg-slate-100', 'text-slate-700', 'font-medium');
+        });
+        btn.classList.add('active', 'bg-navy-900', 'text-white', 'font-semibold');
+        btn.classList.remove('bg-slate-100', 'text-slate-700', 'font-medium');
+
+        caseCards.forEach(card => {
+          const cat = card.getAttribute('data-case-category');
+          if (filter === 'all' || cat === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // -----------------------------------------------------------------------
+    // 5. Insights Executive Summary Modal
+    // -----------------------------------------------------------------------
+    const insightsData = [
+      {
+        tag: 'AI ARCHITECTURE // WHITEPAPER SUMMARY',
+        title: 'Deploying Private RAG Pipelines Without Exposing Sensitive ERP Records',
+        paragraphs: [
+          'Enterprise knowledge retrieval frequently stalls when security teams block external LLM API calls due to intellectual property and compliance exposure.',
+          'PTD Solutions implements self-hosted embedding models and quantized open-weights or VPC-isolated foundation models paired with document-level ACL metadata filtering. Every generated answer enforces strict source chunk citations and refuses queries outside the user’s ERP permission scope.'
+        ]
+      },
+      {
+        tag: 'RPA & OPERATIONS // WHITEPAPER SUMMARY',
+        title: 'Combining Deterministic RPA Bots with Probabilistic AI Document Parsers',
+        paragraphs: [
+          'Pure rule-based RPA breaks when vendor invoice layouts shift, whereas standalone generative models can introduce subtle numerical hallucinations.',
+          'Our hybrid pattern uses vision-language extraction with field-level confidence scoring and arithmetic cross-checks (e.g., line-item sums vs. totals). High-confidence records post straight to SAP/Oracle, while low-confidence fields route automatically to a lightweight human-in-the-loop review queue.'
+        ]
+      },
+      {
+        tag: 'EDGE & MOBILE // WHITEPAPER SUMMARY',
+        title: 'Designing Low-Latency Mobile Operator Consoles for ROS 2 Edge Fleets',
+        paragraphs: [
+          'Warehouse and plant supervisors require immediate visibility into Autonomous Mobile Robot (AMR) health without being tethered to a fixed control room terminal.',
+          'We deploy localized edge computing gateways that bridge ROS 2 topics over lightweight MQTT/WebRTC streams to custom mobile development tablet interfaces—enabling instant fault diagnostics, safe zone pausing, and offline telemetry caching when roaming across warehouse Wi-Fi access points.'
+        ]
+      }
+    ];
+
+    const insightModal = document.getElementById('insight-modal');
+    const modalTag = document.getElementById('modal-tag');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    function openInsightModal(index) {
+      const item = insightsData[index];
+      if (!item) return;
+      modalTag.textContent = item.tag;
+      modalTitle.textContent = item.title;
+      modalBody.innerHTML = item.paragraphs.map(p => `<p>${p}</p>`).join('');
+      insightModal.classList.remove('hidden');
+      insightModal.classList.add('flex');
+    }
+
+    function closeInsightModal() {
+      insightModal.classList.add('hidden');
+      insightModal.classList.remove('flex');
+    }
+
+    closeModalBtn.addEventListener('click', closeInsightModal);
+    insightModal.addEventListener('click', (e) => {
+      if (e.target === insightModal) closeInsightModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !insightModal.classList.contains('hidden')) {
+        closeInsightModal();
+      }
+    });
+
+    // -----------------------------------------------------------------------
+    // 6. Consultation Form Validation & Instant Confirmation
+    // -----------------------------------------------------------------------
+    const consultationForm = document.getElementById('consultation-form');
+    const formErrorMsg = document.getElementById('form-error-msg');
+    const formSuccessBox = document.getElementById('form-success-box');
+    const formSuccessText = document.getElementById('form-success-text');
+    const resetFormBtn = document.getElementById('reset-form-btn');
+
+    consultationForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const fullName = document.getElementById('fullName').value.trim();
+      const workEmail = document.getElementById('workEmail').value.trim();
+      const company = document.getElementById('company').value.trim();
+      const interest = document.getElementById('interest').value;
+      const projectBrief = document.getElementById('projectBrief').value.trim();
+
+      const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail);
+
+      if (!fullName || !emailValid || !company || !projectBrief) {
+        formErrorMsg.classList.remove('hidden');
+        return;
+      }
+
+      formErrorMsg.classList.add('hidden');
+      consultationForm.classList.add('hidden');
+      formSuccessText.textContent = `Thank you, ${fullName} (${company}). Your ${interest} consultation brief has been logged, and a confirmation copy is queued for ${workEmail}.`;
+      formSuccessBox.classList.remove('hidden');
+    });
+
+    resetFormBtn.addEventListener('click', () => {
+      consultationForm.reset();
+      formSuccessBox.classList.add('hidden');
+      consultationForm.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>
